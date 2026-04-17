@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import TaskItem from "./TaskItem";
 
 //! each lane is a full repeat of the task row so more lanes smoother scrolling sience jump will take longer i can explain in detail this on interview if needed how all this works
@@ -11,7 +11,7 @@ function TaskList({
   onTaskDelete,
   lanes = defaultLanes,
 }) {
-  const safeTasks = Array.isArray(tasks) ? tasks : [];
+  const safeTasks = useMemo(() => (Array.isArray(tasks) ? tasks : []), [tasks]);
   const trackRef = useRef(null);
   const frameRef = useRef(null);
   const paused = useRef(false);

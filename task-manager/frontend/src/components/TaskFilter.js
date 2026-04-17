@@ -13,7 +13,9 @@ function TaskFilter({ current, onChange, sortBy, onSortChange }) {
             key={seg.id}
             type="button"
             className={`tm-segBtn ${seg.id === current ? "tm-segBtn--on" : ""}`}
-            onClick={() =>onChange(seg.id)}
+            onClick={() => {
+              if (typeof onChange === "function") onChange(seg.id);
+            }}
           >
             {seg.label}
           </button>
@@ -23,10 +25,10 @@ function TaskFilter({ current, onChange, sortBy, onSortChange }) {
       <div className="tm-pickSort">
         <label htmlFor="tm-sort">sort:</label>
         <select
-          id="tm-sort"
+          id="task-sort-mode"
           value={sortBy}
           onChange={(e) => onSortChange(e.target.value)}
-          className="tm-pickSort__sel"
+          className="sort-select"
         >
           <option value="newest">newest first</option>
           <option value="oldest">oldest first</option>
